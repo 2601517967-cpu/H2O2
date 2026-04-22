@@ -1,0 +1,1345 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>北京五一旅游规划 2025 🎵</title>
+  <style>
+    /* ===== 全局 ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --red: #e63946;
+      --gold: #f4a261;
+      --teal: #2a9d8f;
+      --navy: #1d3557;
+      --sky: #a8dadc;
+      --light: #f1faee;
+      --white: #ffffff;
+      --gray: #f4f6f9;
+      --text: #2c3e50;
+      --muted: #6c757d;
+      --border: #e0e7ef;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "PingFang SC","Helvetica Neue",Arial,sans-serif;
+      background: var(--gray);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    /* ===== Hero ===== */
+    .hero {
+      background: linear-gradient(135deg,#1d3557 0%,#457b9d 55%,#a8dadc 100%);
+      color: white;
+      padding: 64px 24px 88px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content:"";position:absolute;inset:0;
+      background:url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23fff' fill-opacity='.04'%3E%3Cpath d='M40 40m-4 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0'/%3E%3C/g%3E%3C/svg%3E");
+    }
+    .hero-content{position:relative;z-index:1;}
+    .hero h1 { font-size:clamp(1.8rem,5vw,3.2rem);font-weight:800;letter-spacing:2px;text-shadow:0 2px 12px rgba(0,0,0,.3);margin-bottom:14px; }
+    .hero h1 span { color:#f4a261; }
+    .hero-sub { font-size:1.05rem;opacity:.88;margin-bottom:28px; }
+    .hero-meta { display:flex;justify-content:center;gap:16px;flex-wrap:wrap;font-size:.88rem; }
+    .hero-meta .badge {
+      background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.32);
+      border-radius:24px;padding:6px 16px;backdrop-filter:blur(6px);
+    }
+
+    /* ===== 粘性导航 ===== */
+    .sticky-nav {
+      position:sticky;top:0;z-index:100;
+      background:rgba(29,53,87,.96);backdrop-filter:blur(12px);
+      padding:0 20px;box-shadow:0 2px 16px rgba(0,0,0,.22);
+    }
+    .sticky-nav ul { display:flex;list-style:none;gap:2px;overflow-x:auto;scrollbar-width:none; }
+    .sticky-nav ul::-webkit-scrollbar { display:none; }
+    .sticky-nav ul li a {
+      display:block;padding:13px 14px;color:rgba(255,255,255,.78);
+      text-decoration:none;font-size:.84rem;white-space:nowrap;
+      border-bottom:3px solid transparent;transition:all .2s;
+    }
+    .sticky-nav ul li a:hover,.sticky-nav ul li a.active { color:#f4a261;border-bottom-color:#f4a261; }
+
+    /* ===== 容器 ===== */
+    .container { max-width:1100px;margin:0 auto;padding:40px 18px 80px; }
+
+    /* ===== 概览卡片 ===== */
+    .info-grid { display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-bottom:44px; }
+    .info-card {
+      background:white;border-radius:16px;padding:22px 20px;
+      box-shadow:0 2px 12px rgba(0,0,0,.06);border-left:4px solid var(--teal);
+      display:flex;align-items:flex-start;gap:14px;
+    }
+    .info-card.warn { border-left-color:var(--gold); }
+    .info-card.danger { border-left-color:var(--red); }
+    .info-card .icon { font-size:1.9rem;flex-shrink:0;line-height:1; }
+    .info-card h3 { font-size:.74rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:5px; }
+    .info-card p { font-size:.92rem;font-weight:600;color:var(--navy);line-height:1.45; }
+    .info-card p small { font-weight:400;color:var(--muted); }
+
+    /* ===== 区块标题 ===== */
+    .section-title {
+      font-size:1.45rem;font-weight:700;color:var(--navy);
+      margin-bottom:22px;display:flex;align-items:center;gap:10px;
+    }
+    .section-title::after {
+      content:"";flex:1;height:2px;
+      background:linear-gradient(to right,var(--sky),transparent);border-radius:2px;
+    }
+
+    /* ===== 日程卡片 ===== */
+    .day-card {
+      background:white;border-radius:20px;margin-bottom:26px;
+      box-shadow:0 4px 20px rgba(0,0,0,.07);overflow:hidden;
+      transition:transform .2s,box-shadow .2s;
+    }
+    .day-card:hover { transform:translateY(-2px);box-shadow:0 8px 32px rgba(0,0,0,.11); }
+
+    .day-header {
+      padding:20px 26px;display:flex;align-items:center;gap:14px;
+      background:linear-gradient(135deg,#1d3557,#457b9d);color:white;flex-wrap:wrap;
+    }
+    .day-header.concert { background:linear-gradient(135deg,#6d2177,#c0392b); }
+    .day-header.explore { background:linear-gradient(135deg,#2a9d8f,#264653); }
+    .day-header.shop { background:linear-gradient(135deg,#c0392b,#f4a261); }
+
+    .day-num {
+      background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.45);
+      border-radius:12px;padding:8px 14px;font-weight:800;font-size:1rem;white-space:nowrap;
+    }
+    .day-title-wrap h2 { font-size:1.18rem;font-weight:700; }
+    .day-title-wrap p { font-size:.82rem;opacity:.84;margin-top:2px; }
+    .day-tags { margin-left:auto;display:flex;gap:7px;flex-wrap:wrap; }
+    .tag {
+      background:rgba(255,255,255,.18);border-radius:12px;
+      padding:3px 11px;font-size:.76rem;border:1px solid rgba(255,255,255,.32);
+    }
+
+    /* ===== 时间轴 ===== */
+    .timeline { padding:22px 26px 26px; }
+    .tl-item {
+      display:grid;grid-template-columns:62px 1fr;gap:0 14px;
+      position:relative;
+    }
+    .tl-item + .tl-item::before {
+      content:"";position:absolute;left:62px;top:0;bottom:0;
+      width:2px;background:var(--border);margin-left:7px;z-index:0;
+    }
+    .tl-time {
+      text-align:right;padding:16px 14px 4px 0;
+      font-size:.8rem;font-weight:700;color:var(--muted);
+      white-space:nowrap;border-right:2px solid var(--border);
+    }
+    .tl-time.hl { color:var(--red); }
+    .tl-body { padding:14px 0 14px 4px; }
+
+    /* 事件卡片 */
+    .ec {
+      border-radius:12px;padding:13px 15px;margin-bottom:10px;
+      border-left:3px solid var(--border);background:var(--gray);
+    }
+    .ec.concert { background:#fdf0f4;border-left-color:var(--red); }
+    .ec.transport { background:#e8f4fd;border-left-color:#2980b9; }
+    .ec.food { background:#fff8e1;border-left-color:#f39c12; }
+    .ec.sight { background:#e8f8f5;border-left-color:var(--teal); }
+    .ec.shop { background:#fef0e6;border-left-color:var(--gold); }
+    .ec.pending { background:#f5f5f5;border-left:3px dashed #bdbdbd; }
+
+    .ec-title { font-weight:700;font-size:.93rem;color:var(--navy);display:flex;align-items:center;gap:7px;margin-bottom:4px; }
+    .ec-desc { font-size:.83rem;color:var(--muted);line-height:1.55; }
+    .ec-desc a { color:#2980b9;text-decoration:none; }
+    .ec-desc a:hover { text-decoration:underline; }
+    .ec-desc strong { color:var(--text); }
+
+    /* 路线卡片 */
+    .route-card {
+      background:white;border-radius:11px;padding:14px 18px;
+      margin-top:6px;border:1px solid #dce8f5;
+    }
+    .route-title { font-size:.8rem;font-weight:700;color:#2980b9;margin-bottom:9px;display:flex;align-items:center;gap:6px; }
+    .route-steps { display:flex;flex-direction:column;gap:7px; }
+    .rs { display:flex;align-items:flex-start;gap:9px;font-size:.82rem; }
+    .si {
+      width:22px;height:22px;border-radius:50%;display:flex;align-items:center;
+      justify-content:center;font-size:.7rem;flex-shrink:0;margin-top:1px;
+    }
+    .si.m { background:#1a73e8;color:white; }
+    .si.w { background:#34a853;color:white; }
+    .si.t { background:#fbbc05;color:#333; }
+    .si.b { background:#ea4335;color:white; }
+    .rs-line { flex:1;color:var(--text); }
+    .rs-time { font-size:.77rem;color:var(--muted);white-space:nowrap;margin-top:2px; }
+
+    /* 地铁线徽章 */
+    .ml {
+      display:inline-block;padding:1px 7px;border-radius:4px;
+      font-size:.72rem;font-weight:700;color:white;margin:0 2px;
+    }
+    .l1{background:#e6424a;} .l2{background:#6db8e8;color:#333;}
+    .l4{background:#00a4d9;} .l5{background:#6a2785;}
+    .l6{background:#d4552b;} .l8{background:#00b4b8;}
+    .l10{background:#0066b2;} .l13{background:#faa61a;color:#333;}
+    .l14{background:#be6b2c;} .l15{background:#b03080;}
+    .lbt{background:#007B5E;}
+
+    /* 警示框 */
+    .alert {
+      border-radius:11px;padding:12px 16px;margin:10px 0;
+      font-size:.85rem;display:flex;gap:9px;align-items:flex-start;line-height:1.5;
+    }
+    .alert-w { background:#fff8e1;border-left:4px solid #f39c12; }
+    .alert-i { background:#e3f2fd;border-left:4px solid #2196f3; }
+    .alert-d { background:#fce4ec;border-left:4px solid #e91e63; }
+
+    /* 方案切换 */
+    .plan-switcher { display:flex;gap:10px;margin:14px 0; }
+    .plan-btn {
+      padding:7px 18px;border-radius:20px;border:2px solid var(--border);
+      background:white;font-size:.85rem;font-weight:600;cursor:pointer;transition:all .2s;
+    }
+    .plan-btn.active { background:var(--navy);color:white;border-color:var(--navy); }
+    .plan-btn:hover:not(.active) { border-color:var(--navy);color:var(--navy); }
+    .plan-panel { display:none; }
+    .plan-panel.active { display:block; }
+
+    /* 通勤表格 */
+    .transit-card {
+      background:white;border-radius:20px;padding:26px;
+      box-shadow:0 4px 20px rgba(0,0,0,.07);margin-bottom:30px;overflow-x:auto;
+    }
+    table.tt { width:100%;border-collapse:collapse;font-size:.85rem;min-width:560px; }
+    table.tt th {
+      background:var(--navy);color:white;padding:11px 14px;
+      text-align:left;font-weight:600;
+    }
+    table.tt th:first-child { border-radius:8px 0 0 0; }
+    table.tt th:last-child { border-radius:0 8px 0 0; }
+    table.tt td { padding:11px 14px;border-bottom:1px solid var(--border);vertical-align:top; }
+    table.tt tr:last-child td { border-bottom:none; }
+    table.tt tr:hover td { background:#f8f9fa; }
+
+    /* 地图区域 */
+    .map-card {
+      background:white;border-radius:20px;padding:26px;
+      box-shadow:0 4px 20px rgba(0,0,0,.07);margin-bottom:30px;
+    }
+    .map-grid { display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;margin-top:18px; }
+    .map-item { border-radius:12px;overflow:hidden;border:1px solid var(--border); }
+    .map-label {
+      background:var(--navy);color:white;padding:10px 14px;
+      font-size:.83rem;font-weight:600;display:flex;align-items:center;gap:8px;
+    }
+    .map-item iframe { width:100%;height:240px;display:block;border:none; }
+    .map-static-img { width:100%;height:240px;display:block;object-fit:cover;cursor:pointer; }
+    .map-fallback {
+      display:none;padding:20px;background:#f9f9f9;
+      text-align:center;font-size:.83rem;color:#888;
+    }
+    .map-btn {
+      display:block;background:linear-gradient(135deg,#1a73e8,#4285f4);
+      color:white;text-align:center;padding:9px;
+      text-decoration:none;font-size:.83rem;font-weight:600;
+      transition:opacity .2s;
+    }
+    .map-btn:hover { opacity:.88; }
+    .nav-btns { display:flex;flex-wrap:wrap;gap:10px;margin-top:24px; }
+    .nav-btn {
+      display:inline-block;color:white;padding:9px 18px;
+      border-radius:20px;text-decoration:none;font-size:.83rem;font-weight:600;
+      transition:opacity .2s;
+    }
+    .nav-btn:hover { opacity:.88; }
+
+    /* 演唱会清单 */
+    .concert-checklist {
+      display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;
+    }
+    .checklist-block {
+      background:white;border-radius:16px;padding:22px 20px;
+      box-shadow:0 2px 12px rgba(0,0,0,.06);border-top:4px solid var(--teal);
+    }
+    .checklist-block.warning-block { border-top-color:var(--red); }
+    .checklist-block h3 { font-size:.93rem;font-weight:700;color:var(--navy);margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--border); }
+    .checklist-block ul { list-style:none;display:flex;flex-direction:column;gap:8px; }
+    .checklist-block ul li { font-size:.84rem;color:var(--text);line-height:1.55;padding-left:4px; }
+    .checklist-block ul li strong { color:var(--navy); }
+
+    /* 贴士 */
+    .tips-grid { display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:18px; }
+    .tip-card {
+      background:white;border-radius:14px;padding:18px 16px;
+      box-shadow:0 2px 10px rgba(0,0,0,.05);border-top:4px solid var(--teal);
+    }
+    .tip-card h4 { font-size:.88rem;margin-bottom:7px;color:var(--navy); }
+    .tip-card p { font-size:.81rem;color:var(--muted);line-height:1.6; }
+
+    /* 页脚 */
+    footer {
+      background:var(--navy);color:rgba(255,255,255,.7);
+      text-align:center;padding:32px 20px;font-size:.84rem;
+    }
+    footer strong { color:white; }
+
+    /* 响应式 */
+    @media(max-width:600px){
+      .day-tags{margin-left:0;}
+      .tl-item{grid-template-columns:52px 1fr;}
+      table.tt{font-size:.78rem;}
+      table.tt td,table.tt th{padding:8px 10px;}
+    }
+  </style>
+</head>
+<body>
+
+<!-- ======= Hero ======= -->
+<header class="hero">
+  <div class="hero-content">
+    <h1>🎵 北京五一 <span>演唱会旅游</span> 规划</h1>
+    <p class="hero-sub">2025年5月1日—5月5日 · 与好友同游首都</p>
+    <div class="hero-meta">
+      <span class="badge">🏠 望京南湖东园一区</span>
+      <span class="badge">🎤 鸟巢演唱会 5.2 & 5.3</span>
+      <span class="badge">🚇 地铁出行为主</span>
+      <span class="badge">🛍️ 西单·朝外·北海·朝阳</span>
+    </div>
+  </div>
+</header>
+
+<!-- ======= 导航 ======= -->
+<nav class="sticky-nav">
+  <ul>
+    <li><a href="#overview">📋 概览</a></li>
+    <li><a href="#day1">5.1</a></li>
+    <li><a href="#day2">5.2 🎤</a></li>
+    <li><a href="#day3">5.3 🎤</a></li>
+    <li><a href="#day4">5.4</a></li>
+    <li><a href="#day5">5.5</a></li>
+    <li><a href="#transit">🚇 通勤</a></li>
+    <li><a href="#maparea">🗺️ 地图</a></li>
+    <li><a href="#concert-tips">🎤 演唱会要点</a></li>
+    <li><a href="#tips">💡 贴士</a></li>
+  </ul>
+</nav>
+
+<!-- ======= 主内容 ======= -->
+<main class="container">
+
+  <!-- 概览 -->
+  <section id="overview">
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="icon">🏠</div>
+        <div>
+          <h3>住所</h3>
+          <p>望京南湖东园一区 105号楼<br><small>最近地铁：望京站（14号线+15号线），步行约10分钟</small></p>
+        </div>
+      </div>
+      <div class="info-card danger">
+        <div class="icon">🎤</div>
+        <div>
+          <h3>确认演唱会</h3>
+          <p>5月2日 &amp; 5月3日<br>鸟巢 18:30开场 · 约22:00结束</p>
+        </div>
+      </div>
+      <div class="info-card warn">
+        <div class="icon">⚠️</div>
+        <div>
+          <h3>待确认事项</h3>
+          <p>5月1日演唱会（鸟巢）待定<br>海底捞具体门店待定</p>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="icon">🚫</div>
+        <div>
+          <h3>不去地点</h3>
+          <p>长城 · 环球影城</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Day 1 ============ -->
+  <section id="day1">
+    <h2 class="section-title">📅 第一天</h2>
+    <div class="day-card">
+      <div class="day-header concert">
+        <div class="day-num">5月1日 周五</div>
+        <div class="day-title-wrap">
+          <h2>劳动节 · 望京安顿 + The Box周边打卡 + 演唱会（待定）</h2>
+          <p>首日安顿 + 望京SOHO地标打卡 + The Box逛周边 + 晚间两套方案可选</p>
+        </div>
+        <div class="day-tags">
+          <span class="tag">🎤 演唱会(待定)</span>
+          <span class="tag">🏬 The Box周边</span>
+          <span class="tag">🌃 望京SOHO</span>
+        </div>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-time">上午</div>
+          <div class="tl-body">
+            <div class="ec sight">
+              <div class="ec-title">☀️ 抵达北京 · 入住安顿</div>
+              <div class="ec-desc">整理行李，熟悉住所周边，先在望京附近觅食，吃顿有名的<strong>望京小腰</strong>或<strong>韩式烤肉</strong>（望京是北京最大韩国人聚居区，烤肉绝了！）</div>
+            </div>
+            <div class="ec sight" style="margin-top:8px">
+              <div class="ec-title">🌃 望京SOHO打卡</div>
+              <div class="ec-desc">步行即可到达的世界级建筑地标！扎哈·哈迪德设计的三座椭圆形大楼，白天拍建筑大片，晚上灯光更绝。<strong>住在这里就是最大的优势！</strong></div>
+            </div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">13:30</div>
+          <div class="tl-body">
+            <div class="ec shop">
+              <div class="ec-title">🏬 The Box朝外</div>
+              <div class="ec-desc">打卡演唱会周边快闪店、逛潮流品牌，拍照留念，约2-3小时。<br>📍 朝阳区朝外大街甲6号（朝阳门站步行5分钟）</div>
+            </div>
+            <div class="route-card">
+              <div class="route-title">🚇 住所 → The Box朝外</div>
+              <div class="route-steps">
+                <div class="rs"><div class="si w">🚶</div><div><div class="rs-line">步行至<strong>望京站</strong></div><div class="rs-time">约10分钟</div></div></div>
+                <div class="rs"><div class="si m">地</div><div><div class="rs-line"><span class="ml l14">14号线</span>望京→东风北路口 换<span class="ml l10">10号线</span>→呼家楼 换<span class="ml l6">6号线</span>→朝阳门</div><div class="rs-time">约35分钟</div></div></div>
+                <div class="rs"><div class="si w">🚶</div><div><div class="rs-line">朝阳门站出口 → The Box朝外步行约5分钟</div><div class="rs-time">约5分钟</div></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-time">16:00</div>
+          <div class="tl-body">
+            <div class="alert alert-w">⚠️ <strong>5月1日晚间提供两套方案</strong>：方案A（确认有演唱会）/ 方案B（无演唱会，朝阳公园游览）</div>
+            <div class="plan-switcher">
+              <button class="plan-btn active" onclick="switchPlan('d1','A',this)">🎤 方案A（有演唱会）</button>
+              <button class="plan-btn" onclick="switchPlan('d1','B',this)">🌳 方案B（无演唱会）</button>
+            </div>
+            <!-- 方案A -->
+            <div id="d1-A" class="plan-panel active">
+              <div class="ec transport">
+                <div class="ec-title">🚇 前往鸟巢（提前出发）</div>
+                <div class="ec-desc">演唱会18:30开场，建议<strong>16:00左右出发</strong>，预计17:00-17:30抵达鸟巢场内/周边，充裕时间打卡拍照、领取周边。</div>
+              </div>
+              <div class="route-card">
+                <div class="route-title">🚇 朝阳门 → 鸟巢</div>
+                <div class="route-steps">
+                  <div class="rs"><div class="si m">地</div><div><div class="rs-line"><span class="ml l6">6号线</span>朝阳门→北土城 换<span class="ml l8">8号线</span>向北→奥林匹克公园站</div><div class="rs-time">约30分钟</div></div></div>
+                  <div class="rs"><div class="si w">🚶</div><div><div class="rs-line">奥林匹克公园站→鸟巢入口（穿越奥森南园）</div><div class="rs-time">步行约15分钟</div></div></div>
+                </div>
+              </div>
+            </div>
+            <!-- 方案B -->
+            <div id="d1-B" class="plan-panel">
+              <div class="ec sight">
+                <div class="ec-title">🌳 朝阳公园（傍晚漫步）</div>
+                <div class="ec-desc">从The Box朝外步行或搭地铁到朝阳公园，五一花展，傍晚游湖拍照，约2小时。</div>
+              </div>
+              <div class="route-card">
+                <div class="route-title">🚇 朝阳门 → 朝阳公园</div>
+                <div class="route-steps">
+                  <div class="rs"><div class="si m">地</div><div><div class="rs-line"><span class="ml l6">6号线</span>朝阳门→青年路 换</div><div class="rs-time">约20分钟</div></div></div>
+                </div>
+              </div>
+              <div class="ec food" style="margin-top:10px">
+                <div class="ec-title">🍽️ 晚餐（朝阳公园附近 / 返望京）</div>
+                <div class="ec-desc">朝阳公园周边餐厅，或返回望京美食街（望京小腰、烤鱼一条街）吃宵夜。</div>
+              </div>
+              <div class="ec sight" style="margin-top:10px">
+                <div class="ec-title">🌃 夜游望京SOHO</div>
+                <div class="ec-desc">步行即可到达，夜景绝美，适合拍照打卡，顺路返回住所。</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item d1-concert-row" style="display:block">
+          <div class="tl-time hl">18:30</div>
+          <div class="tl-body">
+            <div class="ec concert">
+              <div class="ec-title">🎤 演唱会（方案A：待确认）</div>
+              <div class="ec-desc">国家体育场（鸟巢）· 预计22:00左右结束<br>📍 朝阳区国家奥林匹克体育中心</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item d1-concert-row" style="display:block">
+          <div class="tl-time hl">22:00</div>
+          <div class="tl-body">
+            <div class="ec food">
+              <div class="ec-title">🍜 散场后自由活动</div>
+              <div class="ec-desc">可在奥林匹克公园周边（荟聚购物中心）用餐，或打车返回望京宵夜。</div>
+            </div>
+            <div class="route-card">
+              <div class="route-title">🚇/🚕 鸟巢 → 住所（演后返回）</div>
+              <div class="route-steps">
+                <div class="rs"><div class="si m">地</div><div><div class="rs-line"><span class="ml l8">8号线</span>奥林匹克公园→北土城 换<span class="ml l10">10号线</span>→望京 下车步行至住所</div><div class="rs-time">约45-55分钟（演后可能拥挤）</div></div></div>
+                <div class="rs"><div class="si t">🚕</div><div><div class="rs-line">打车/滴滴（推荐演后错峰或等15-30分钟）</div><div class="rs-time">约30分钟 · 约25-40元</div></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Day 2 ============ -->
+  <section id="day2">
+    <h2 class="section-title">📅 第二天</h2>
+    <div class="day-card">
+      <div class="day-header concert">
+        <div class="day-num">5月2日 周六</div>
+        <div class="day-title-wrap">
+          <h2>西单打卡 + 🎤 鸟巢演唱会（确认）</h2>
+          <p>上午西单购物打卡，下午出发鸟巢，18:30开场</p>
+        </div>
+        <div class="day-tags">
+          <span class="tag">🎤 演唱会（确认）</span>
+          <span class="tag">🛍️ 西单</span>
+        </div>
+      </div>
+      <div class="timeline">
+
+        <div class="tl-item">
+          <div class="tl-time">09:00</div>
+          <div class="tl-body">
+            <div class="ec food">
+              <div class="ec-title">🥐 早餐</div>
+              <div class="ec-desc">住所周边早餐，精神饱满迎接充实的一天。</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-time">10:00</div>
+          <div class="tl-body">
+            <div class="ec shop">
+              <div class="ec-title">🛍️ 西单商圈</div>
+              <div class="ec-desc"><strong>重点打卡：</strong>西单大悦城（B1-6F，常设演唱会歌手周边快闪/限定店）、君太百货、西单购物中心。<br>逛潮牌、买纪念品、下午茶，约3小时。</div>
+            </div>
+            <div class="route-card">
+              <div class="route-title">🚇 住所 → 西单</div>
+              <div class="route-steps">
+                <div class="rs"><div class="si w">🚶</div><div><div class="rs-line">步行至<strong>望京站</strong></div><div class="rs-time">约10分钟</div></div></div>
+                <div class="rs"><div class="si m">地</div><div><div class="rs-line"><span class="ml l15">15号线</span>望京→望京西 换<span class="ml l13">13号线</span>→知春路 换<span class="ml l4">4号线</span>→西单站</div><div class="rs-time">约50分钟</div></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-time">13:00</div>
+          <div class="tl-body">
+            <div class="ec food">
+              <div class="ec-title">🍱 午餐（西单→前门大栅栏）</div>
+              <div class="ec-desc">西单大悦城BF美食广场，或步行5分钟向南至<strong>前门大栅栏</strong>（全聚德烤鸭/爆肚冯/月盛斋，老北京招牌）；或1号线2站→天安门西，顺道<strong>天安门广场</strong>拍照打卡！</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-time">14:30</div>
+          <div class="tl-body">
+            <div class="ec transport">
+              <div class="ec-title">🚇 出发前往鸟巢</div>
+              <div class="ec-desc">演唱会18:30开场，建议<strong>16:00出发</strong>，预计17:00-17:30抵达鸟巢外围，充裕时间取票、领周边、拍照打卡。</div>
+            </div>
+            <div class="route-card">
+              <div class="route-title">🚇 西单 → 鸟巢（国家体育场）</div>
+              <div class="route-steps">
+                <div class="rs"><div class="si m">地</div><div><div class="rs-line"><span class="ml l4">4号线</span>西单→平安里 换<span class="ml l6">6号线</span>→北土城 换<span class="ml l8">8号线</span>向北→奥林匹克公园站</div><div class="rs-time">约50-55分钟</div></div></div>
+                <div class="rs"><div class="si w">🚶</div><div><div class="rs-line">奥林匹克公园站→鸟巢入口</div><div class="rs-time">步行约15分钟</div></div></div>
+              </div>
+            </div>
+            <div class="alert alert-w">⚠️ 建议17:00-17:30抵达鸟巢，安检高峰17:00-18:00，此时17:30内进场即可从容。一边排队一边考虑领周边、拍照留念！</div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-time hl">18:30</div>
+          <div class="tl-body">
+            <div class="ec concert">
+              <div class="ec-title">🎤 演唱会开场（5月2日·确认）</div>
+              <div class="ec-desc">国家体育场（鸟巢）· 预计约22:00结束<br>📍 北京市朝阳区国家奥林匹克体育中心</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-time hl">22:00</div>
+          <div class="tl-body">
+            <div class="ec food">
+              <div class="ec-title">🌙 散场后自由安排</div>
+              <div class="ec-desc">散场后视状态选择：就近在荟聚购物中心宵夜，或直接打车返回住所休息，为5.3演唱会养精蓄锐。</div>
+            </div>
+            <div class="route-card">
+              <div class="route-title">🚇/🚕 鸟巢 → 住所</div>
+              <div class="route-steps">
+                <div class="rs"><div class="si m">地</div><div><div class="rs-line"><span class="ml l8">8号线</span>奥林匹克公园→北土城 换<span class="ml l10">10号线</span>→望京西 换<span class="ml l15">15号线</span>→望京 下车步行至住所</div><div class="rs-time">约45-55分钟</div></div></div>
+                <div class="rs"><div class="si t">🚕</div><div><div class="rs-line">打车/滴滴（建议散场后等15-30分钟再叫车）</div><div class="rs-time">约30分钟 · 约25-40元</div></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Day 3 ============ -->
+  <section id="day3">
+    <h2 class="section-title">📅 第三天</h2>
+    <div class="day-card">
+      <div class="day-header concert">
+        <div class="day-num">5月3日 周日</div>
+        <div class="day-title-wrap">
+          <h2>北海公园 + 什刹海 + 南锣鼓巷 + 🎤 鸟巢演唱会 + 🍲 海底捞</h2>
+          <p>上午北海，午后什刹海·南锣鼓巷文艺漫步，下午出发鸟巢，散场海底捞</p>
+        </div>
+        <div class="day-tags">
+          <span class="tag">🎤 演唱会（确认）</span>
+          <span class="tag">🏯 北海公园</span>
+          <span class="tag">🏮 南锣鼓巷</span>
+          <span class="tag">🍲 海底捞</span>
+        </div>
+      </div>
+      <div class="timeline">
+
+        <div class="tl-item">
+          <div class="tl-time">09:00</div>
+          <div class="tl-body">
+            <div class="ec sight">
+              <div class="ec-title">🏯 北海公园</div>
+              <div class="ec-desc">游览白塔、五龙亭、荷花市场，可在园内荡舟。约2-3小时。<br>📍 门票：6-10元 · 开放：6:00-20:00 · 最近地铁：北海北站（6号线）</div>
+            </div>
+            <div class="route-card">
+              <div class="route-title">🚇 住所 → 北海公园</div>
+              <div class="route-steps">
+                <div class="rs"><div class="si w">🚶</div><div><div class="rs-line">步行至<strong>望京站</strong></div><div class="rs-time">约10分钟</div></div></div>
+                <div class="rs"><div class="si m">地</div><div><div class="rs-line"><span class="ml l15">15号线</span>望京→望京西 换<span class="ml l13">13号线</span>→知春路 换<span class="ml l4">4号线</span>→平安里 换<span class="ml l6">6号线</span>→北海北站</div><div class="rs-time">约60分钟</div></div></div>
+                <div class="rs"><div class="si w">🚶</div><div><div class="rs-line">北海北站→北海公园北门</div><div class="rs-time">步行约3分钟</div></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-time">12:00</div>
+          <div class="tl-body">
+            <div class="ec food">
+              <div class="ec-title">🍜 午餐（什刹海烟袋斜街）</div>
+              <div class="ec-desc">出北海北门步行3分钟即到<strong>什刹海烟袋斜街</strong>！老北京铜锅涮肉/烤串/豆汁/卤煮，超有老北京风情。吃完可沿<strong>什刹海</strong>湖边散步拍照，垂柳倒影、游船点点，五一春景绝美！</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-time">13:30</div>
+          <div class="tl-body">
+            <div class="ec sight">
+              <div class="ec-title">🏮 南锣鼓巷（下午漫步）</div>
+              <div class="ec-desc">从什刹海步行约15分钟即到！北京最有名的文艺胡同街区：<strong>章鱼小丸子/炒酸奶/奶酪魏/文创小店</strong>应有尽有。推荐路线：烟袋斜街→地安门→南锣鼓巷主街，全程古香古色。<br>📍 地铁：<span style="background:#009966;color:#fff;padding:1px 5px;border-radius:3px;font-size:.8em">6号线</span> 南锣鼓巷站</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-time">15:30</div>
+          <div class="tl-body">
+            <div class="ec transport">
+              <div class="ec-title">🚇 出发前往鸟巢</div>
+              <div class="ec-desc">建议<strong>16:00出发</strong>，17:00-17:30抵达鸟巢，充裕时间领周边、拍照、从容安检入场。</div>
+            </div>
+            <div class="route-card">
+              <div class="route-title">🚇 北海北 → 鸟巢（最优路线！）</div>
+              <div class="route-steps">
+                <div class="rs"><div class="si m">地</div><div><div class="rs-line"><span class="ml l6">6号线</span>北海北→北土城 换<span class="ml l8">8号线</span>向北→奥林匹克公园站</div><div class="rs-time">约30分钟 ⭐ 全程最快路线</div></div></div>
+                <div class="rs"><div class="si w">🚶</div><div><div class="rs-line">奥林匹克公园站→鸟巢入口</div><div class="rs-time">步行约15分钟</div></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-time hl">18:30</div>
+          <div class="tl-body">
+            <div class="ec concert">
+              <div class="ec-title">🎤 演唱会开场（5月3日·确认）</div>
+              <div class="ec-desc">国家体育场（鸟巢）· 预计约22:00结束<br>📍 北京市朝阳区国家奥林匹克体育中心</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-time hl">22:00</div>
+          <div class="tl-body">
+            <div class="ec pending">
+              <div class="ec-title">🍲 散场后 · 海底捞聚餐（门店待定）</div>
+              <div class="ec-desc">
+                朋友想去海底捞，门店待定，以下几个推荐方案供选择：<br><br>
+                🏪 <strong>方案①</strong>海底捞 望京店（南湖中路附近）— 离住所最近，打车约15分钟<br>
+                🏪 <strong>方案②</strong>海底捞 奥林匹克公园/荟聚店 — 散场后步行即可，无需打车<br>
+                🏪 <strong>方案③</strong>海底捞 三里屯店 — 氛围好，打车约20分钟<br><br>
+                ⏰ 五一深夜等位约1-2小时，强烈建议<strong>演唱会散场前通过App/美团提前远程取号！</strong>
+              </div>
+            </div>
+            <div class="route-card">
+              <div class="route-title">🚕 鸟巢 → 海底捞望京店（推荐方案①）</div>
+              <div class="route-steps">
+                <div class="rs"><div class="si t">🚕</div><div><div class="rs-line">打车/滴滴 鸟巢 → 望京南湖海底捞</div><div class="rs-time">约25-35分钟 · 约25-40元</div></div></div>
+                <div class="rs"><div class="si m">地</div><div><div class="rs-line">或地铁：<span class="ml l8">8号线</span>→北土城 换<span class="ml l10">10号线</span>→望京西 换<span class="ml l15">15号线</span>→望京 下车步行至海底捞</div><div class="rs-time">约50分钟</div></div></div>
+              </div>
+            </div>
+            <div class="alert alert-w">⚠️ 海底捞通常24小时营业，五一期间强烈建议散场<strong>前</strong>在海底捞App远程排号，散场后直接过去！</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Day 4 ============ -->
+  <section id="day4">
+    <h2 class="section-title">📅 第四天</h2>
+    <div class="day-card">
+      <div class="day-header explore">
+        <div class="day-num">5月4日 周一</div>
+        <div class="day-title-wrap">
+          <h2>奥林匹克公园 + 朝阳公园 + 三里屯 + 簋街</h2>
+          <p>连续演唱会后放松游玩，奥森打卡、朝阳公园休闲，晚上簋街小龙虾！</p>
+        </div>
+        <div class="day-tags">
+          <span class="tag">🏟️ 奥林匹克公园</span>
+          <span class="tag">🌳 朝阳公园</span>
+          <span class="tag">🏙️ 三里屯</span>
+          <span class="tag">🦞 簋街</span>
+        </div>
+      </div>
+      <div class="timeline">
+
+        <div class="tl-item">
+          <div class="tl-time">09:30</div>
+          <div class="tl-body">
+            <div class="ec food">
+              <div class="ec-title">🥞 悠闲早午餐</div>
+              <div class="ec-desc">连续演唱会后好好睡一觉，9:30-10:00起床，望京附近咖啡馆Brunch，放松心情。</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-time">10:30</div>
+          <div class="tl-body">
+            <div class="ec sight">
+              <div class="ec-title">🏟️ 奥林匹克公园（鸟巢·水立方周边打卡）</div>
+              <div class="ec-desc">演唱会结束后的第二天，白天来奥森打卡超治愈！<strong>鸟巢·水立方同框</strong>是经典构图，还有奥林匹克森林公园北园可漫步。拍昨晚演唱会的鸟巢回忆杀！<br>📍 门票：免费（外围）；森林公园：5元 · 地铁：<span style="background:#009966;color:#fff;padding:1px 5px;border-radius:3px;font-size:.8em">8号线</span> 奥林匹克公园站</div>
+            </div>
+            <div class="route-card">
+              <div class="route-title">🚇 住所 → 奥林匹克公园</div>
+              <div class="route-steps">
+                <div class="rs"><div class="si w">🚶</div><div><div class="rs-line">步行至<strong>望京站</strong></div><div class="rs-time">约10分钟</div></div></div>
+                <div class="rs"><div class="si m">地</div><div><div class="rs-line"><span class="ml l15">15号线</span>望京→望京西 换<span class="ml l13">13号线</span>→北苑 换<span class="ml l8">8号线</span>→奥林匹克公园站</div><div class="rs-time">约40分钟</div></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-time">13:00</div>
+          <div class="tl-body">
+            <div class="ec sight">
+              <div class="ec-title">🌳 朝阳公园</div>
+              <div class="ec-desc">从奥林匹克公园打车约25分钟到达，北京最大城市公园（约288公顷）。五一花展期间满园春色，可划船、骑行、野餐、打卡花海！<br>📍 门票：5元 · 开放：6:00-21:00</div>
+            </div>
+            <div class="route-card">
+              <div class="route-title">🚕 奥林匹克公园 → 朝阳公园</div>
+              <div class="route-steps">
+                <div class="rs"><div class="si t">🚕</div><div><div class="rs-line">打车/滴滴 约25分钟</div><div class="rs-time">约25元</div></div></div>
+                <div class="rs"><div class="si m">地</div><div><div class="rs-line">或：<span class="ml l8">8号线</span>→北土城 换<span class="ml l10">10号线</span>→团结湖 换<span class="ml l14">14号线</span>→朝阳公园站</div><div class="rs-time">约35分钟</div></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-time">13:00</div>
+          <div class="tl-body">
+            <div class="ec food">
+              <div class="ec-title">🍽️ 午餐（朝阳公园附近）</div>
+              <div class="ec-desc">朝阳公园北门外有多家特色餐厅，或步行至三里屯太古里（约15分钟）觅食。</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-time">14:30</div>
+          <div class="tl-body">
+            <div class="ec shop">
+              <div class="ec-title">🏙️ 三里屯太古里</div>
+              <div class="ec-desc">朝阳公园步行约15分钟即可到达。打卡演唱会周边/快闪店，逛潮牌、拍照，下午茶。</div>
+            </div>
+            <div class="route-card">
+              <div class="route-title">🚶/🚕 朝阳公园 → 三里屯太古里</div>
+              <div class="route-steps">
+                <div class="rs"><div class="si w">🚶</div><div><div class="rs-line">步行（沿朝阳公园北路向西）</div><div class="rs-time">约15分钟</div></div></div>
+                <div class="rs"><div class="si t">🚕</div><div><div class="rs-line">或打车约5分钟，约10元</div><div class="rs-time">约5分钟</div></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-time">17:00</div>
+          <div class="tl-body">
+            <div class="ec shop">
+              <div class="ec-title">🏬 The Box朝外（可选二刷）</div>
+              <div class="ec-desc">若还有周边没买到，可从三里屯步行或打车前往The Box朝外（约10分钟），继续淘宝。</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-time">18:30</div>
+          <div class="tl-body">
+            <div class="ec food">
+              <div class="ec-title">🦞 晚餐：簋街打卡！</div>
+              <div class="ec-desc">北京最著名的美食一条街！<strong>麻辣小龙虾/炸串/麻辣烫/烤鸭/酸菜鱼</strong>，五一晚上霓虹灯亮起气氛绝佳。推荐：<strong>胡大饭馆</strong>（小龙虾排队王）、<strong>簋街老店</strong>麻小。<br>📍 东城区东直门内大街（簋街）</div>
+            </div>
+            <div class="route-card">
+              <div class="route-title">🚇 三里屯 → 簋街 → 住所</div>
+              <div class="route-steps">
+                <div class="rs"><div class="si m">地</div><div><div class="rs-line">三里屯步行至<span class="ml l10">10号线</span>团结湖→东直门站（簋街即在附近）</div><div class="rs-time">约15分钟</div></div></div>
+                <div class="rs"><div class="si m">地</div><div><div class="rs-line">吃完：<span class="ml l2">2号线</span>东直门→西直门 换<span class="ml l13">13号线</span>→望京西 换<span class="ml l15">15号线</span>→望京 步行到住所</div><div class="rs-time">约45分钟</div></div></div>
+                <div class="rs"><div class="si t">🚕</div><div><div class="rs-line">或打车直接到住所（约30分钟）</div><div class="rs-time">约30-45元</div></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Day 5 ============ -->
+  <section id="day5">
+    <h2 class="section-title">📅 第五天</h2>
+    <div class="day-card">
+      <div class="day-header shop">
+        <div class="day-num">5月5日 周二</div>
+        <div class="day-title-wrap">
+          <h2>南锣鼓巷 + 前门大栅栏 + 天安门 + 最后一顿美食 + 返程</h2>
+          <p>文艺古巷收尾，打卡天安门，享用老北京烤鸭，愉快返程！</p>
+        </div>
+        <div class="day-tags">
+          <span class="tag">🏮 南锣鼓巷</span>
+          <span class="tag">🏯 天安门</span>
+          <span class="tag">🦆 北京烤鸭</span>
+          <span class="tag">✈️ 返程</span>
+        </div>
+      </div>
+      <div class="timeline">
+
+        <div class="tl-item">
+          <div class="tl-time">09:00</div>
+          <div class="tl-body">
+            <div class="ec food">
+              <div class="ec-title">🥐 早餐 + 收拾行李</div>
+              <div class="ec-desc">退房或寄存行李，整理演唱会周边战利品，心满意足地准备出发。</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-time">09:30</div>
+          <div class="tl-body">
+            <div class="ec sight">
+              <div class="ec-title">🏮 南锣鼓巷（清晨最美时光）</div>
+              <div class="ec-desc">早上人少，是逛南锣鼓巷的最佳时间！买份<strong>奶酪魏</strong>奶酪/文创冰箱贴，探访胡同民居，感受老北京生活气息。<br>📍 东城区南锣鼓巷 · 地铁6号线南锣鼓巷站</div>
+            </div>
+            <div class="route-card">
+              <div class="route-title">🚇 住所 → 南锣鼓巷</div>
+              <div class="route-steps">
+                <div class="rs"><div class="si w">🚶</div><div><div class="rs-line">步行至<strong>望京站</strong></div><div class="rs-time">约10分钟</div></div></div>
+                <div class="rs"><div class="si m">地</div><div><div class="rs-line"><span class="ml l15">15号线</span>望京→望京西 换<span class="ml l13">13号线</span>→东直门 换<span class="ml l2">2号线</span>→东四十条 换<span class="ml l6">6号线</span>→南锣鼓巷站</div><div class="rs-time">约45分钟</div></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-time">11:00</div>
+          <div class="tl-body">
+            <div class="ec sight">
+              <div class="ec-title">🏯 前门大栅栏 + 天安门广场</div>
+              <div class="ec-desc">南锣鼓巷→打车约15分钟到<strong>前门大栅栏</strong>。逛老字号（全聚德/稻香村/瑞蚨祥），再步行至<strong>天安门广场</strong>拍照留念（外广场免费）。五一最后一个景点，画上完美句号！</div>
+            </div>
+            <div class="route-card">
+              <div class="route-title">🚕/🚇 南锣鼓巷 → 前门 → 天安门</div>
+              <div class="route-steps">
+                <div class="rs"><div class="si t">🚕</div><div><div class="rs-line">打车约15分钟（推荐，直达前门）</div><div class="rs-time">约15-20元</div></div></div>
+                <div class="rs"><div class="si w">🚶</div><div><div class="rs-line">前门大栅栏 → 天安门广场步行约8分钟</div><div class="rs-time">步行</div></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-time">13:00</div>
+          <div class="tl-body">
+            <div class="ec food">
+              <div class="ec-title">🦆 最后一顿：北京烤鸭！</div>
+              <div class="ec-desc">前门大栅栏就是烤鸭圣地！推荐<strong>全聚德前门店</strong>（百年老店）、<strong>四季民福故宫店</strong>（景区内）、<strong>大董烤鸭</strong>（精致版）。一人半只，吃完心满意足！</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-time">15:00</div>
+          <div class="tl-body">
+            <div class="ec shop">
+              <div class="ec-title">🛍️ 西单周边收尾（可选）</div>
+              <div class="ec-desc">若还有周边/礼品未购入，1号线天安门西→西单（2站），大悦城快速扫尾。买完即出发取行李！</div>
+            </div>
+            <div class="route-card">
+              <div class="route-title">🚇 天安门 → 西单（可选）</div>
+              <div class="route-steps">
+                <div class="rs"><div class="si m">地</div><div><div class="rs-line"><span class="ml l1">1号线</span>天安门西→西单（2站）</div><div class="rs-time">约5分钟</div></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-time">17:00</div>
+          <div class="tl-body">
+            <div class="ec transport">
+              <div class="ec-title">✈️ 取行李 · 前往机场/高铁站</div>
+              <div class="ec-desc">五一返程高峰，建议<strong>提前3小时</strong>出发，做好堵车准备，早买早省心！</div>
+            </div>
+            <div class="route-card">
+              <div class="route-title">🚇/🚕 住所 → 首都机场 T2/T3</div>
+              <div class="route-steps">
+                <div class="rs"><div class="si m">地</div><div><div class="rs-line">步行至<strong>望京站</strong>→<span class="ml l15">15号线</span>东端→望京西 换<span class="ml l13">13号线</span>→三元桥 换<span class="ml lbt">机场快轨</span>→T2/T3航站楼</div><div class="rs-time">约40-50分钟（机场快轨约25分钟）</div></div></div>
+                <div class="rs"><div class="si t">🚕</div><div><div class="rs-line">打车/滴滴（五一可能堵车）</div><div class="rs-time">约50-90分钟 · 约80-120元</div></div></div>
+              </div>
+            </div>
+            <div class="alert alert-d">🚨 五一返程堵车严重，建议<strong>17:00前取行李出发</strong>，航班请至少提前3小时到机场，高铁请提前2小时到站！</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 通勤总览 ============ -->
+  <section id="transit">
+    <h2 class="section-title">🚇 通勤路线总览</h2>
+    <div class="transit-card">
+      <div class="alert alert-i">
+        💡 住所最近地铁：<strong>望京站（14号线+15号线双线交汇）</strong>，步行约10分钟。建议全程优先地铁出行，演唱会散场后可选打车（约25-40元）。
+      </div>
+      <table class="tt">
+        <thead>
+          <tr>
+            <th>行程</th>
+            <th>推荐路线</th>
+            <th>时间</th>
+            <th>备注</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>🏠 → 🎤 鸟巢</td>
+            <td>
+              步行→<strong>望京站</strong>→<span class="ml l15">15号线</span>→望京西 换
+              <span class="ml l10">10号线</span>→北土城 换
+              <span class="ml l8">8号线</span>→奥林匹克公园
+            </td>
+            <td>约45分钟</td>
+            <td>演唱会当日提前90分钟出发</td>
+          </tr>
+          <tr>
+            <td>🎤 鸟巢 → 🏠</td>
+            <td>
+              <span class="ml l8">8号线</span>奥林匹克公园→北土城 换
+              <span class="ml l10">10号线</span>→望京 下车步行至住所
+            </td>
+            <td>约45-55分钟</td>
+            <td>散场等15-30分后乘，或打车约30分钟/25-40元</td>
+          </tr>
+          <tr>
+            <td>🏠 → 🛍️ 西单</td>
+            <td>
+              <span class="ml l15">15号线</span>→望京 换
+              <span class="ml l13">13号线</span>→知春路 换
+              <span class="ml l4">4号线</span>→西单
+            </td>
+            <td>约50分钟</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>🏠 → 🏬 The Box朝外</td>
+            <td>
+              <span class="ml l15">15号线</span>→国贸 换
+              <span class="ml l10">10号线</span>→呼家楼 换
+              <span class="ml l6">6号线</span>→朝阳门
+            </td>
+            <td>约40分钟</td>
+            <td>出站步行5分钟至The Box</td>
+          </tr>
+          <tr>
+            <td>🏠 → 🏯 北海公园</td>
+            <td>
+              <span class="ml l15">15号线</span>→望京 换
+              <span class="ml l13">13号线</span>→知春路 换
+              <span class="ml l4">4号线</span>→平安里 换
+              <span class="ml l6">6号线</span>→北海北
+            </td>
+            <td>约60分钟</td>
+            <td>出站步行3分钟至北门</td>
+          </tr>
+          <tr>
+            <td>🏠 → 🌳 朝阳公园</td>
+            <td>
+              步行→<strong>望京站</strong>→<span class="ml l14">14号线</span>东行→
+              
+            </td>
+            <td>约25分钟 ⭐</td>
+            <td>出站步行5分钟至西门，全程最快！</td>
+          </tr>
+          <tr>
+            <td>🎤 鸟巢 → 🍲 海底捞（望京）</td>
+            <td>
+              打车/滴滴（推荐），或地铁
+              <span class="ml l8">8号线</span>→北土城 换
+              <span class="ml l10">10号线</span>→望京 下车步行至住所
+            </td>
+            <td>打车约30分钟 / 地铁约50分钟</td>
+            <td>提前App取号，散场后直接前往</td>
+          </tr>
+          <tr>
+            <td>🏯 北海北 → 🎤 鸟巢</td>
+            <td>
+              <span class="ml l6">6号线</span>北海北→北土城 换
+              <span class="ml l8">8号线</span>→奥林匹克公园
+            </td>
+            <td>约30分钟 ⭐⭐</td>
+            <td>5.3专属最优路线，全程仅需2次乘车</td>
+          </tr>
+          <tr>
+            <td>🏠 → ✈️ 首都机场</td>
+            <td>
+              <span class="ml l15">15号线</span>→三元桥 换
+              <span class="ml lbt">机场快轨</span>→T2/T3
+            </td>
+            <td>约40-50分钟</td>
+            <td>五一返程提前3小时出发</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ 地图 ============ -->
+  <section id="maparea">
+    <h2 class="section-title">🗺️ 景点地图</h2>
+    <div class="map-card">
+      <div class="alert alert-i">
+        🗺️ 点击地图图片或「查看大图」可在新窗口打开百度地图。点击「一键导航」可用高德地图规划路线。
+      </div>
+
+      <div class="map-grid">
+        <div class="map-item">
+          <div class="map-label">📍 住所 · 望京南湖东园一区</div>
+          <a href="https://map.baidu.com/search/%E6%9C%9B%E4%BA%AC%E5%8D%97%E6%B9%96%E4%B8%9C%E5%9B%AD/@12970254.75,4840034.95,16z" target="_blank">
+            <img class="map-static-img"
+              src="https://staticmap.amap.com/staticmap/preview/v2/?center=116.493,40.001&zoom=15&size=600*240&scale=1&markers=mid,,A:116.493,40.001"
+              alt="望京南湖东园一区地图"
+              onerror="this.onerror=null;this.src='https://placehold.co/600x240/1d3557/ffffff?text=%E6%9C%9B%E4%BA%AC%E5%8D%97%E6%B9%96'"
+            />
+          </a>
+          <a class="map-btn"
+            href="https://map.baidu.com/search/%E6%9C%9B%E4%BA%AC%E5%8D%97%E6%B9%96%E4%B8%9C%E5%9B%AD/@12970254.75,4840034.95,16z"
+            target="_blank">🗺️ 查看大图（百度地图）</a>
+        </div>
+
+        <div class="map-item">
+          <div class="map-label">🎤 国家体育场（鸟巢）</div>
+          <a href="https://map.baidu.com/search/%E5%9B%BD%E5%AE%B6%E4%BD%93%E8%82%B2%E5%9C%BA/@12958023.53,4838862.14,15z" target="_blank">
+            <img class="map-static-img"
+              src="https://staticmap.amap.com/staticmap/preview/v2/?center=116.3937,39.9929&zoom=15&size=600*240&scale=1&markers=mid,,A:116.3937,39.9929"
+              alt="国家体育场鸟巢地图"
+              onerror="this.onerror=null;this.src='https://placehold.co/600x240/6d2177/ffffff?text=%E5%9B%BD%E5%AE%B6%E4%BD%93%E8%82%B2%E5%9C%BA'"
+            />
+          </a>
+          <a class="map-btn"
+            href="https://map.baidu.com/search/%E5%9B%BD%E5%AE%B6%E4%BD%93%E8%82%B2%E5%9C%BA/@12958023.53,4838862.14,15z"
+            target="_blank">🗺️ 查看大图（百度地图）</a>
+        </div>
+
+        <div class="map-item">
+          <div class="map-label">🛍️ 西单大悦城</div>
+          <a href="https://map.baidu.com/search/%E8%A5%BF%E5%8D%95%E5%A4%A7%E6%82%A6%E5%9F%8E/@12951879.36,4837256.78,15z" target="_blank">
+            <img class="map-static-img"
+              src="https://staticmap.amap.com/staticmap/preview/v2/?center=116.3724,39.9154&zoom=15&size=600*240&scale=1&markers=mid,,A:116.3724,39.9154"
+              alt="西单大悦城地图"
+              onerror="this.onerror=null;this.src='https://placehold.co/600x240/c0392b/ffffff?text=%E8%A5%BF%E5%8D%95%E5%A4%A7%E6%82%A6%E5%9F%8E'"
+            />
+          </a>
+          <a class="map-btn"
+            href="https://map.baidu.com/search/%E8%A5%BF%E5%8D%95%E5%A4%A7%E6%82%A6%E5%9F%8E/@12951879.36,4837256.78,15z"
+            target="_blank">🗺️ 查看大图（百度地图）</a>
+        </div>
+
+        <div class="map-item">
+          <div class="map-label">🏬 The Box朝外</div>
+          <a href="https://map.baidu.com/search/The+Box%E6%9C%9D%E5%A4%96/@12961143,4835700,15z" target="_blank">
+            <img class="map-static-img"
+              src="https://staticmap.amap.com/staticmap/preview/v2/?center=116.4432,39.9216&zoom=15&size=600*240&scale=1&markers=mid,,A:116.4432,39.9216"
+              alt="The Box朝外地图"
+              onerror="this.onerror=null;this.src='https://placehold.co/600x240/f4a261/ffffff?text=The+Box+%E6%9C%9D%E5%A4%96'"
+            />
+          </a>
+          <a class="map-btn"
+            href="https://map.baidu.com/search/The+Box%E6%9C%9D%E5%A4%96/@12961143,4835700,15z"
+            target="_blank">🗺️ 查看大图（百度地图）</a>
+        </div>
+
+        <div class="map-item">
+          <div class="map-label">🏯 北海公园</div>
+          <a href="https://map.baidu.com/search/%E5%8C%97%E6%B5%B7%E5%85%AC%E5%9B%AD/@12952990.62,4839073.05,15z" target="_blank">
+            <img class="map-static-img"
+              src="https://staticmap.amap.com/staticmap/preview/v2/?center=116.3910,39.9250&zoom=15&size=600*240&scale=1&markers=mid,,A:116.3910,39.9250"
+              alt="北海公园地图"
+              onerror="this.onerror=null;this.src='https://placehold.co/600x240/2a9d8f/ffffff?text=%E5%8C%97%E6%B5%B7%E5%85%AC%E5%9B%AD'"
+            />
+          </a>
+          <a class="map-btn"
+            href="https://map.baidu.com/search/%E5%8C%97%E6%B5%B7%E5%85%AC%E5%9B%AD/@12952990.62,4839073.05,15z"
+            target="_blank">🗺️ 查看大图（百度地图）</a>
+        </div>
+
+        <div class="map-item">
+          <div class="map-label">🌳 朝阳公园</div>
+          <a href="https://map.baidu.com/search/%E6%9C%9D%E9%98%B3%E5%85%AC%E5%9B%AD/@12963165.15,4838462.4,14z" target="_blank">
+            <img class="map-static-img"
+              src="https://staticmap.amap.com/staticmap/preview/v2/?center=116.4732,39.9350&zoom=14&size=600*240&scale=1&markers=mid,,A:116.4732,39.9350"
+              alt="朝阳公园地图"
+              onerror="this.onerror=null;this.src='https://placehold.co/600x240/457b9d/ffffff?text=%E6%9C%9D%E9%98%B3%E5%85%AC%E5%9B%AD'"
+            />
+          </a>
+          <a class="map-btn"
+            href="https://map.baidu.com/search/%E6%9C%9D%E9%98%B3%E5%85%AC%E5%9B%AD/@12963165.15,4838462.4,14z"
+            target="_blank">🗺️ 查看大图（百度地图）</a>
+        </div>
+      </div>
+
+      <!-- 高德一键导航 -->
+      <h3 style="margin-top:28px;margin-bottom:14px;font-size:1rem;color:var(--navy);">📲 一键导航（高德地图）</h3>
+      <div class="nav-btns">
+        <a class="nav-btn" style="background:#e63946;"
+          href="https://uri.amap.com/navigation?to=116.396828,39.992806,国家体育场(鸟巢)&mode=transit&policy=1&src=mypage&coordinate=gaode&callnative=0"
+          target="_blank">🎤 导航至鸟巢</a>
+        <a class="nav-btn" style="background:#e91e63;"
+          href="https://uri.amap.com/navigation?to=116.373052,39.913013,西单大悦城&mode=transit&policy=1&src=mypage&coordinate=gaode&callnative=0"
+          target="_blank">🛍️ 导航至西单</a>
+        <a class="nav-btn" style="background:#ff5722;"
+          href="https://uri.amap.com/navigation?to=116.443200,39.921460,The Box朝外&mode=transit&policy=1&src=mypage&coordinate=gaode&callnative=0"
+          target="_blank">🏬 导航至The Box朝外</a>
+        <a class="nav-btn" style="background:#009688;"
+          href="https://uri.amap.com/navigation?to=116.390970,39.924800,北海公园&mode=transit&policy=1&src=mypage&coordinate=gaode&callnative=0"
+          target="_blank">🏯 导航至北海公园</a>
+        <a class="nav-btn" style="background:#4caf50;"
+          href="https://uri.amap.com/navigation?to=116.473080,39.934990,朝阳公园&mode=transit&policy=1&src=mypage&coordinate=gaode&callnative=0"
+          target="_blank">🌳 导航至朝阳公园</a>
+        <a class="nav-btn" style="background:#2196f3;"
+          href="https://uri.amap.com/navigation?to=116.591278,40.079871,首都机场T3&mode=transit&policy=1&src=mypage&coordinate=gaode&callnative=0"
+          target="_blank">✈️ 导航至首都机场</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 演唱会注意事项 ============ -->
+  <section id="concert-tips">
+    <h2 class="section-title">🎤 演唱会必备清单 &amp; 注意事项</h2>
+    <div class="concert-checklist">
+
+      <div class="checklist-block">
+        <h3>✅ 入场必带证件 &amp; 票务</h3>
+        <ul>
+          <li>📄 <strong>身份证原件</strong>（缺一不可，复印件/手机照片不可用！）</li>
+          <li>🎫 <strong>演唱会票/二维码</strong>（提前截图，防止没网；若有实体票请妥善保管）</li>
+          <li>📱 购票App（大麦/秀动等），入场时需亮码核验</li>
+          <li>💳 银行卡/现金（场内外消费均可能用到）</li>
+        </ul>
+      </div>
+
+      <div class="checklist-block">
+        <h3>🎒 推荐随身携带</h3>
+        <ul>
+          <li>🌟 <strong>荧光棒/应援灯牌</strong>（提前在淘宝/拼多多按歌手颜色购买，外场也可能有售；注意官方规定颜色）</li>
+          <li>🧴 <strong>防晒霜 + 遮阳帽</strong>（排队安检长达1-2小时，户外暴晒！）</li>
+          <li>💧 <strong>矿泉水</strong>（场内可能禁止带入，建议提前喝足；场内饮品较贵）</li>
+          <li>🌂 <strong>薄外套/防风衣</strong>（五一夜间约15℃，演唱会散场后更凉）</li>
+          <li>🔋 <strong>充电宝</strong>（拍照/录视频耗电量极大，强烈推荐！）</li>
+          <li>👟 <strong>舒适运动鞋</strong>（全程站立2-3小时，穿高跟鞋会后悔）</li>
+          <li>🎽 <strong>演唱会应援服/周边服</strong>（到了现场看到一大片粉丝同款超燃！）</li>
+        </ul>
+      </div>
+
+      <div class="checklist-block">
+        <h3>🚫 鸟巢安检禁止携带</h3>
+        <ul>
+          <li>❌ <strong>外食/自带饮料</strong>（密封商品也可能被没收，以当天安检为准）</li>
+          <li>❌ <strong>自拍杆/三脚架</strong>（演出中通常明令禁止）</li>
+          <li>❌ <strong>单反/专业相机</strong>（大尺寸相机和长焦镜头通常不允许）</li>
+          <li>❌ <strong>打火机/易燃品</strong></li>
+          <li>❌ <strong>喷雾/气雾剂</strong></li>
+          <li>⚠️ 大容量充电宝（>20000mAh 可能被拦截）</li>
+        </ul>
+      </div>
+
+      <div class="checklist-block">
+        <h3>⏰ 时间规划建议</h3>
+        <ul>
+          <li>🕓 <strong>16:00出发</strong>，预计17:00-17:30抵达鸟巢外围</li>
+          <li>🎫 <strong>17:00-17:30</strong> 取票/领周边/拍照打卡（鸟巢+水立方同框！）</li>
+          <li>🔐 <strong>17:30-18:00</strong> 排队安检入场（安检高峰期，提前排好）</li>
+          <li>🎤 <strong>18:30</strong> 演唱会开场</li>
+          <li>🌙 <strong>散场约22:00</strong>，建议<strong>在场内等15-20分钟</strong>后再出场，错过人流高峰</li>
+          <li>🍲 <strong>提前在海底捞App排号</strong>（散场前操作，散场后直接去！）</li>
+        </ul>
+      </div>
+
+      <div class="checklist-block">
+        <h3>📸 演唱会拍照技巧</h3>
+        <ul>
+          <li>📷 手机<strong>夜间模式</strong> + <strong>视频防抖</strong>开启</li>
+          <li>🌈 荧光棒全场亮起瞬间是最佳拍摄时机</li>
+          <li>🎬 正式开场前拍一张<strong>全景座位图</strong>，记录氛围</li>
+          <li>🤳 散场后在鸟巢外围<strong>夜景打卡</strong>（鸟巢灯光秀超美！）</li>
+          <li>💡 关注歌手官方周边摊位位置，提前规划好去哪领周边</li>
+        </ul>
+      </div>
+
+      <div class="checklist-block warning-block">
+        <h3>⚠️ 特别提醒</h3>
+        <ul>
+          <li>🎪 五一演唱会场外黄牛猖獗，切勿购买非正规票务</li>
+          <li>📍 约好同行朋友的<strong>集合地点</strong>（散场后信号差，可能失联）</li>
+          <li>🏟️ 鸟巢内手机信号差，重要事项提前联系好</li>
+          <li>🚗 散场后打车极难，建议<strong>等30分钟以上</strong>再叫车，或直接乘地铁</li>
+          <li>🎫 演唱会票请提前确认<strong>座位区域</strong>，避免走错入口耽误入场</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ 贴士 ============ -->
+  <section id="tips">
+    <h2 class="section-title">💡 旅行贴士</h2>
+    <div class="tips-grid">
+      <div class="tip-card">
+        <h4>🎟️ 演唱会入场</h4>
+        <p>携带身份证，建议18:00前完成安检。鸟巢安检严格，禁带外食/大背包/自拍杆（演出中通常禁止）。提前领手环/票据。</p>
+      </div>
+      <div class="tip-card">
+        <h4>🚇 地铁出行</h4>
+        <p>使用北京一卡通/交通联合乘车码，避免购票排队。演唱会散场地铁极拥挤，建议等15-30分钟错峰再乘车。</p>
+      </div>
+      <div class="tip-card">
+        <h4>🍲 海底捞预约</h4>
+        <p>五一等位1-2小时，务必<strong>演唱会开场前</strong>在海底捞App或美团App远程取号排队，散场后直接去！</p>
+      </div>
+      <div class="tip-card">
+        <h4>🛍️ 周边打卡攻略</h4>
+        <p>演唱会周边快闪通常在鸟巢周边、三里屯、西单大悦城设置。提前关注歌手官微确认快闪时间地点，限量周边要早去！</p>
+      </div>
+      <div class="tip-card">
+        <h4>🌤️ 天气 &amp; 穿着</h4>
+        <p>五一北京白天约20-26℃，但夜间演唱会场馆可能较凉（约15℃）。建议携带薄外套，户外注意防晒/补水。</p>
+      </div>
+      <div class="tip-card">
+        <h4>📱 必备App</h4>
+        <p>高德地图（导航）、美团（订餐/排号）、滴滴（打车）、海底捞App（排号）、大众点评（周边餐厅评价）。</p>
+      </div>
+      <div class="tip-card">
+        <h4>💰 费用参考</h4>
+        <p>地铁单程3-8元；打车市区约15-50元；北海公园票6-10元；朝阳公园票5元；海底捞人均约120-180元。</p>
+      </div>
+      <div class="tip-card">
+        <h4>📸 拍照打卡</h4>
+        <p>鸟巢最佳同框：水立方+鸟巢（奥林匹克公园中心区）。北海白塔+荷花绝美。望京SOHO夜景超出片！</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ 页脚 ============ -->
+<footer>
+  <p><strong>🎵 北京五一演唱会旅游规划 2025</strong></p>
+  <p style="margin-top:8px">住所：望京南湖东园一区 · 演唱会：鸟巢 5.2 &amp; 5.3 · 祝旅途愉快！🎉🎊</p>
+  <p style="margin-top:8px;font-size:.76rem;opacity:.5">行程仅供参考，具体安排请根据实际情况灵活调整。地铁时间为估算值，以实际为准。</p>
+</footer>
+
+<!-- ============ JavaScript ============ -->
+<script>
+  // 方案切换
+  function switchPlan(group, plan, btn) {
+    // 找到同组所有panel
+    const panels = document.querySelectorAll(`[id^="${group}-"]`);
+    panels.forEach(el => el.classList.remove('active'));
+    const target = document.getElementById(`${group}-${plan}`);
+    if (target) target.classList.add('active');
+    // 按钮状态
+    const switcher = btn.closest('.plan-switcher');
+    switcher.querySelectorAll('.plan-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    // 特殊处理：Day1 方案B时隐藏演唱会行程
+    if (group === 'd1') {
+      const showConcert = plan === 'A';
+      document.querySelectorAll('.d1-concert-row').forEach(el => {
+        el.style.display = showConcert ? 'block' : 'none';
+      });
+    }
+  }
+
+  // 平滑滚动 + 导航高亮
+  const stickyHeight = 52;
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const id = a.getAttribute('href').slice(1);
+      const el = document.getElementById(id);
+      if (!el) return;
+      e.preventDefault();
+      const top = el.getBoundingClientRect().top + window.scrollY - stickyHeight - 10;
+      window.scrollTo({ top, behavior: 'smooth' });
+    });
+  });
+
+  // 导航激活高亮（滚动时）
+  const sections = Array.from(document.querySelectorAll('section[id]'));
+  const navLinks = document.querySelectorAll('.sticky-nav a');
+  window.addEventListener('scroll', () => {
+    const scrollY = window.scrollY + stickyHeight + 20;
+    let cur = sections[0]?.id || '';
+    sections.forEach(sec => {
+      if (sec.offsetTop <= scrollY) cur = sec.id;
+    });
+    navLinks.forEach(link => {
+      const isActive = link.getAttribute('href') === `#${cur}`;
+      link.classList.toggle('active', isActive);
+    });
+  }, { passive: true });
+</script>
+
+</body>
+</html>
